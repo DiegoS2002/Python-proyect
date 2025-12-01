@@ -1,1 +1,16 @@
-Print("20")
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Cargar un dataset simple desde Internet
+url = "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/tips.csv"
+data = pd.read_csv(url)
+
+print("Primeras filas del dataset:")
+print(data.head())
+
+# Gráfica simple
+data['total_bill'].hist()
+plt.title("Distribución de las cuentas (total_bill)")
+plt.xlabel("Total Bill")
+plt.ylabel("Frecuencia")
+plt.show()
